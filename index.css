@@ -1,0 +1,1079 @@
+/* Root Variable Definitions for Design System */
+:root {
+    --bg-dark: #FFE4E1;
+    --bg-card: rgba(255, 240, 245, 0.7);
+    --bg-card-hover: rgba(255, 240, 245, 0.85);
+    --border-color: rgba(255, 105, 180, 0.2);
+    --border-glow: rgba(255, 20, 147, 0.15);
+    
+    --primary: #FF5E97;
+    --primary-glow: rgba(255, 94, 151, 0.35);
+    --secondary: #D81B60;
+    --secondary-glow: rgba(216, 27, 96, 0.3);
+    
+    --success: #4CAF50;
+    --success-glow: rgba(76, 175, 80, 0.3);
+    --danger: #FF3B30;
+    --danger-glow: rgba(255, 59, 48, 0.3);
+    
+    --text-main: #3A2232;
+    --text-muted: #8E7085;
+    --text-link: #C2185B;
+    
+    --gold: #FFB300;
+    --gold-glow: rgba(255, 179, 0, 0.4);
+    
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #FFF0F6 0%, #FFE4E1 50%, #FFD1DC 100%);
+    color: var(--text-main);
+    font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.5;
+}
+
+/* Background Ambient Glows */
+.glow-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glow-bg::before, .glow-bg::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.15;
+}
+
+.glow-bg::before {
+    background: #FF80AB;
+    top: -100px;
+    right: -100px;
+    animation: pulseGlow 12s infinite alternate;
+    opacity: 0.35;
+}
+
+.glow-bg::after {
+    background: #FF4081;
+    bottom: -150px;
+    left: -100px;
+    animation: pulseGlow 18s infinite alternate-reverse;
+    opacity: 0.25;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.12; }
+    100% { transform: scale(1.2) translate(50px, 50px); opacity: 0.22; }
+}
+
+/* Layout Wrapper */
+.app-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+header::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+    margin: 16px auto 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    filter: drop-shadow(0 0 10px var(--gold-glow));
+    animation: trophyFloat 3s ease-in-out infinite;
+}
+
+@keyframes trophyFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-main);
+}
+
+header h1 .highlight {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px var(--primary-glow));
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+/* Card Foundation (Glassmorphism) */
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: var(--transition);
+    position: relative;
+    box-shadow: 0 8px 32px 0 rgba(220, 180, 195, 0.25);
+}
+
+.card:hover {
+    border-color: rgba(255, 94, 151, 0.3);
+    box-shadow: 0 12px 40px 0 rgba(255, 94, 151, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 94, 151, 0.12);
+    padding-bottom: 16px;
+}
+
+.card-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-header h2 ion-icon {
+    color: var(--primary);
+    font-size: 1.5rem;
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Grid assignments */
+.purchase-panel {
+    grid-column: span 4;
+}
+
+.draw-panel {
+    grid-column: span 5;
+}
+
+.history-panel {
+    grid-column: span 3;
+}
+
+.stats-panel {
+    grid-column: span 12;
+}
+
+/* Badges */
+.badge {
+    background: rgba(255, 94, 151, 0.08);
+    border: 1px solid rgba(255, 94, 151, 0.18);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge.info {
+    background: rgba(255, 94, 151, 0.12);
+    border-color: rgba(255, 94, 151, 0.25);
+    color: var(--secondary);
+}
+
+/* Buttons System */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, var(--primary) 0%, #7033FF 100%);
+    color: white;
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(140, 82, 255, 0.7);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 94, 151, 0.2);
+    color: var(--text-main);
+}
+
+.btn.secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 94, 151, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn.success {
+    background: linear-gradient(135deg, #00C853 0%, var(--success) 100%);
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 4px 15px var(--success-glow);
+}
+
+.btn.success:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 135, 0.7);
+}
+
+.btn.text-only {
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.btn.text-only:hover:not(:disabled) {
+    color: var(--text-main);
+}
+
+.btn.text-only.danger-hover:hover:not(:disabled) {
+    color: var(--danger);
+    background: rgba(255, 59, 48, 0.08);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.btn.full-width {
+    width: 100%;
+}
+
+.btn.large {
+    padding: 16px 24px;
+    font-size: 1.1rem;
+}
+
+.btn-toggle-mini {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 94, 151, 0.2);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.btn-toggle-mini.active {
+    background: rgba(255, 94, 151, 0.15);
+    border-color: var(--primary);
+    color: var(--secondary);
+    box-shadow: 0 0 10px rgba(255, 94, 151, 0.2);
+}
+
+/* SECTION 1: Purchase Panel Details */
+.section-desc {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+/* Numpad Lotto Balls Buttons */
+.num-btn {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 94, 151, 0.12);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    user-select: none;
+}
+
+.num-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 94, 151, 0.3);
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(255, 94, 151, 0.1);
+}
+
+/* Colored highlight when active */
+.num-btn.selected {
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 0 12px currentColor;
+    transform: scale(1.1);
+    border: none;
+}
+
+/* Selected Lotto Ball Theming based on Lotto standard */
+.num-btn.selected.lotto-yellow { background: linear-gradient(135deg, #FFEB3B, #FF9800); color: #000 !important; }
+.num-btn.selected.lotto-blue { background: linear-gradient(135deg, #03A9F4, #3F51B5); }
+.num-btn.selected.lotto-red { background: linear-gradient(135deg, #FF5722, #E91E63); }
+.num-btn.selected.lotto-grey { background: linear-gradient(135deg, #9E9E9E, #607D8B); }
+.num-btn.selected.lotto-green { background: linear-gradient(135deg, #8BC34A, #4CAF50); }
+
+.selection-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.selection-actions .btn.primary {
+    flex: 1;
+}
+
+/* Cart / Slots Container */
+.cart-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 94, 151, 0.12);
+    padding-top: 16px;
+}
+
+.cart-section h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+}
+
+.slot-count {
+    color: var(--secondary);
+}
+
+.slots-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+}
+
+.empty-slot-msg {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 30px 10px;
+    border: 2px dashed rgba(255, 94, 151, 0.18);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.purchase-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Slot Game Item */
+.slot-game {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 94, 151, 0.1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slot-game-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slot-type {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    min-width: 36px;
+    text-align: center;
+}
+
+.slot-type.auto {
+    background: rgba(0, 229, 255, 0.15);
+    color: var(--secondary);
+}
+
+.slot-type.manual {
+    background: rgba(140, 82, 255, 0.15);
+    color: var(--primary);
+}
+
+.slot-balls {
+    display: flex;
+    gap: 6px;
+}
+
+.mini-ball {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.mini-ball.lotto-yellow { background: linear-gradient(135deg, #FFEB3B, #FF9800); color: #000; }
+.mini-ball.lotto-blue { background: linear-gradient(135deg, #03A9F4, #3F51B5); color: #fff; }
+.mini-ball.lotto-red { background: linear-gradient(135deg, #FF5722, #E91E63); color: #fff; }
+.mini-ball.lotto-grey { background: linear-gradient(135deg, #9E9E9E, #607D8B); color: #fff; }
+.mini-ball.lotto-green { background: linear-gradient(135deg, #8BC34A, #4CAF50); color: #fff; }
+
+.btn-remove-slot {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.btn-remove-slot:hover {
+    color: var(--danger);
+    transform: scale(1.1);
+}
+
+/* SECTION 2: Drawing Center (Sphere Machine) */
+.draw-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.machine-container {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin-top: 10px;
+}
+
+.glass-sphere {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 94, 151, 0.15) 100%);
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 20px 30px rgba(255,255,255,0.7), inset 0 -20px 30px rgba(220,180,195,0.3), 0 10px 25px rgba(220, 180, 195, 0.25), 0 0 35px rgba(255, 94, 151, 0.15);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Inner containing bouncing balls */
+.sphere-inner {
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* Bouncing Shadow at bottom */
+.bouncing-ball-shadow {
+    position: absolute;
+    bottom: 10%;
+    left: 25%;
+    width: 50%;
+    height: 10px;
+    background: rgba(220, 150, 170, 0.4);
+    filter: blur(4px);
+    border-radius: 50%;
+    transform: scaleX(0.8);
+    opacity: 0.5;
+}
+
+/* Tube Exit details */
+.tube-exit {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 40px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.4));
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    z-index: 2;
+}
+
+/* Simulated small balls bouncing in machine */
+.simulated-ball {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 6px rgba(0,0,0,0.4), 0 2px 5px rgba(0,0,0,0.5);
+    animation: mixBall 3s infinite alternate ease-in-out;
+}
+
+@keyframes mixBall {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(var(--mx1), var(--my1)) scale(0.9); }
+    66% { transform: translate(var(--mx2), var(--my2)) scale(1.1); }
+    100% { transform: translate(var(--mx3), var(--my3)) scale(1); }
+}
+
+/* Drawn Balls Display styling */
+.drawn-balls-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 94, 151, 0.12);
+    border-bottom: 1px solid rgba(255, 94, 151, 0.12);
+    padding: 16px 0;
+}
+
+.main-numbers-group, .bonus-number-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.drawn-balls-container .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.balls-row {
+    display: flex;
+    gap: 10px;
+    min-height: 48px;
+    align-items: center;
+}
+
+/* Bouncing Lotto ball styling */
+.ball-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px dashed rgba(255, 94, 151, 0.25);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.ball-placeholder.bonus {
+    border-color: rgba(216, 27, 96, 0.35);
+    color: rgba(216, 27, 96, 0.5);
+}
+
+/* Real Ball Render (drawn) */
+.lotto-ball {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: inset -3px -3px 8px rgba(0,0,0,0.4), 0 4px 10px rgba(0,0,0,0.4), 0 0 15px currentColor;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    animation: popBall 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.lotto-ball.lotto-yellow { background: radial-gradient(circle at 35% 35%, #FFF59D 0%, #FFEB3B 40%, #F57C00 100%); color: #000; text-shadow: none; }
+.lotto-ball.lotto-blue { background: radial-gradient(circle at 35% 35%, #B3E5FC 0%, #03A9F4 40%, #1565C0 100%); }
+.lotto-ball.lotto-red { background: radial-gradient(circle at 35% 35%, #FFCDD2 0%, #E53935 40%, #B71C1C 100%); }
+.lotto-ball.lotto-grey { background: radial-gradient(circle at 35% 35%, #ECEFF1 0%, #78909C 40%, #37474F 100%); }
+.lotto-ball.lotto-green { background: radial-gradient(circle at 35% 35%, #C8E6C9 0%, #4CAF50 40%, #1B5E20 100%); }
+
+@keyframes popBall {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.draw-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.draw-actions .btn.primary {
+    flex: 1;
+}
+
+/* SECTION 3: History / Results Panel */
+.scrollable {
+    max-height: 480px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 94, 151, 0.25) transparent;
+}
+
+.scrollable::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 94, 151, 0.25);
+    border-radius: 10px;
+}
+
+.history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-history-msg {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 60px 20px;
+    border: 2px dashed rgba(255, 94, 151, 0.18);
+    border-radius: 12px;
+}
+
+/* Ticket group after draw */
+.ticket-result-card {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 94, 151, 0.1);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: slideIn 0.3s ease;
+}
+
+.ticket-header-small {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255, 94, 151, 0.08);
+    padding-bottom: 6px;
+}
+
+.ticket-header-small .draw-no {
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.ticket-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ticket-row-game {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Match results highlight */
+.row-balls-display {
+    display: flex;
+    gap: 5px;
+}
+
+.row-ball {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.row-ball.matched {
+    opacity: 1 !important;
+    box-shadow: 0 0 8px currentColor;
+    font-weight: 800;
+}
+
+.row-ball.bonus-matched {
+    opacity: 1 !important;
+    box-shadow: 0 0 8px currentColor;
+    border: 2px solid var(--secondary);
+    font-weight: 800;
+}
+
+.row-ball.lotto-yellow { background: #FFB300; color: #000; }
+.row-ball.lotto-blue { background: #1E88E5; color: #fff; }
+.row-ball.lotto-red { background: #E53935; color: #fff; }
+.row-ball.lotto-grey { background: #78909C; color: #fff; }
+.row-ball.lotto-green { background: #43A047; color: #fff; }
+
+.match-result-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    min-width: 54px;
+    text-align: center;
+}
+
+.match-result-badge.rank-1 { background: var(--gold); color: #000; box-shadow: 0 0 10px var(--gold-glow); }
+.match-result-badge.rank-2 { background: var(--secondary); color: #fff; box-shadow: 0 0 8px var(--secondary-glow); }
+.match-result-badge.rank-3 { background: var(--primary); color: #fff; box-shadow: 0 0 8px var(--primary-glow); }
+.match-result-badge.rank-4 { background: rgba(255, 94, 151, 0.15); color: var(--text-link); border: 1px solid var(--primary); }
+.match-result-badge.rank-5 { background: rgba(255, 255, 255, 0.4); color: var(--text-main); border: 1px solid rgba(255, 94, 151, 0.15); }
+.match-result-badge.rank-none { background: transparent; color: var(--text-muted); }
+
+/* SECTION 4: Statistics Dashboard details */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 94, 151, 0.1);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-card.highlight {
+    background: rgba(255, 94, 151, 0.08);
+    border-color: rgba(255, 94, 151, 0.25);
+}
+
+.stat-card.highlight .stat-value {
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(255, 94, 151, 0.2);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.success-text {
+    color: var(--success) !important;
+}
+
+.tiers-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tiers-breakdown h3, .frequency-section h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+    margin-bottom: 4px;
+}
+
+.tiers-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.tier-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 94, 151, 0.06);
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+.tier-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rank-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    min-width: 32px;
+    text-align: center;
+}
+
+.rank-badge { background: var(--primary); color: #fff; }
+.rank-1 .rank-badge { background: var(--gold); color: #000; }
+.rank-2 .rank-badge { background: var(--secondary); color: #000; }
+.rank-badge.alt { background: rgba(255, 255, 255, 0.08); color: var(--text-muted); }
+
+.rank-condition {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.rank-count {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* Frequency bar charts */
+.frequency-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 100px;
+}
+
+.empty-chart-msg {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 40px 10px;
+    border: 2px dashed rgba(255, 94, 151, 0.12);
+    border-radius: 12px;
+}
+
+.freq-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease;
+}
+
+.freq-ball-label {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.freq-ball-label.lotto-yellow { background: #FFB300; color: #000; }
+.freq-ball-label.lotto-blue { background: #1E88E5; }
+.freq-ball-label.lotto-red { background: #E53935; }
+.freq-ball-label.lotto-grey { background: #78909C; }
+.freq-ball-label.lotto-green { background: #43A047; }
+
+.freq-bar-wrapper {
+    flex: 1;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 94, 151, 0.08);
+}
+
+.freq-bar {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    width: 0%;
+    transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 8px rgba(255, 94, 151, 0.4);
+}
+
+.freq-count {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-link);
+    width: 40px;
+    text-align: right;
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    border-top: 1px solid rgba(255, 94, 151, 0.12);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+    .purchase-panel {
+        grid-column: span 6;
+    }
+    .draw-panel {
+        grid-column: span 6;
+    }
+    .history-panel {
+        grid-column: span 12;
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        padding: 20px 16px;
+        gap: 20px;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .purchase-panel, .draw-panel, .history-panel, .stats-panel {
+        grid-column: span 12;
+    }
+    
+    .numpad {
+        grid-template-columns: repeat(7, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tiers-list {
+        grid-template-columns: 1fr;
+    }
+}

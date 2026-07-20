@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOTTO ROYAL - Premium Lotto Simulator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Ionicons for modern icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon"><ion-icon name="trophy"></ion-icon></span>
+                <h1>LOTTO <span class="highlight">ROYAL</span></h1>
+            </div>
+            <p class="subtitle">프리미엄 로또 시뮬레이터 & 통계 대시보드</p>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-grid">
+            
+            <!-- Section 1: Ticket Purchase (번호 선택 및 게임 추가) -->
+            <section class="card purchase-panel">
+                <div class="card-header">
+                    <h2><ion-icon name="ticket-outline"></ion-icon> 번호 선택</h2>
+                    <span class="badge">1게임당 1,000원</span>
+                </div>
+                <div class="card-body">
+                    <!-- Number Pad -->
+                    <div class="numpad-container">
+                        <p class="section-desc">6개의 번호를 선택하세요.</p>
+                        <div class="numpad" id="numpad">
+                            <!-- JS will generate 1 to 45 buttons -->
+                        </div>
+                    </div>
+                    
+                    <!-- Selection Controls -->
+                    <div class="selection-actions">
+                        <button id="btn-auto-select" class="btn secondary">
+                            <ion-icon name="color-wand-outline"></ion-icon> 자동 선택
+                        </button>
+                        <button id="btn-clear-selection" class="btn text-only">초기화</button>
+                        <button id="btn-add-game" class="btn primary">
+                            <ion-icon name="add-circle-outline"></ion-icon> 슬롯에 추가
+                        </button>
+                    </div>
+
+                    <!-- Cart / Pending Games -->
+                    <div class="cart-section">
+                        <h3>구매 예정 슬롯 <span class="slot-count" id="slot-count">0/5</span></h3>
+                        <div class="slots-container" id="slots-container">
+                            <div class="empty-slot-msg">번호를 선택하여 슬롯에 추가하거나 자동 번호로 구매하세요.</div>
+                        </div>
+                        <div class="purchase-actions">
+                            <button id="btn-buy-auto-5" class="btn secondary full-width">
+                                <ion-icon name="sparkles-outline"></ion-icon> 5게임 자동 바로 추가
+                            </button>
+                            <button id="btn-purchase-ticket" class="btn success full-width" disabled>
+                                <ion-icon name="wallet-outline"></ion-icon> 티켓 구매하기 (총 <span id="total-price">0</span>원)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Drawing Center (추첨 기계 및 진행 상황) -->
+            <section class="card draw-panel">
+                <div class="card-header">
+                    <h2><ion-icon name="play-circle-outline"></ion-icon> 추첨 머신</h2>
+                    <div class="draw-controls-header">
+                        <button id="btn-fast-mode" class="btn-toggle-mini" title="빠른 추첨 모드">
+                            <ion-icon name="flash-outline"></ion-icon> <span>빠른 추첨</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body draw-area">
+                    <!-- Draw Machine Container -->
+                    <div class="machine-container">
+                        <div class="glass-sphere" id="glass-sphere">
+                            <!-- Balls bouncing inside (animated) -->
+                            <div class="sphere-inner">
+                                <div class="bouncing-ball-shadow"></div>
+                            </div>
+                        </div>
+                        <div class="tube-exit"></div>
+                    </div>
+
+                    <!-- Drawn Balls Display -->
+                    <div class="drawn-balls-container">
+                        <div class="main-numbers-group">
+                            <p class="label">당첨 번호</p>
+                            <div class="balls-row" id="winning-balls">
+                                <div class="ball-placeholder">?</div>
+                                <div class="ball-placeholder">?</div>
+                                <div class="ball-placeholder">?</div>
+                                <div class="ball-placeholder">?</div>
+                                <div class="ball-placeholder">?</div>
+                                <div class="ball-placeholder">?</div>
+                            </div>
+                        </div>
+                        <div class="bonus-number-group">
+                            <p class="label">보너스</p>
+                            <div class="balls-row" id="bonus-ball">
+                                <div class="ball-placeholder bonus">?</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Draw Controls -->
+                    <div class="draw-actions">
+                        <button id="btn-start-draw" class="btn primary large" disabled>
+                            <ion-icon name="play-outline"></ion-icon> 추첨 시작
+                        </button>
+                        <button id="btn-reset-draw" class="btn text-only" disabled>추첨 리셋</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: History & Live Check (구매 목록 및 당첨 검증) -->
+            <section class="card history-panel">
+                <div class="card-header">
+                    <h2><ion-icon name="list-outline"></ion-icon> 구매 티켓 & 당첨 결과</h2>
+                    <span class="badge info" id="draw-count-badge">추첨 0회</span>
+                </div>
+                <div class="card-body scrollable">
+                    <div class="history-container" id="history-container">
+                        <div class="empty-history-msg">구매한 로또 티켓이 여기에 표시됩니다. 먼저 구매를 완료하세요.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Statistics & Insights (누적 투자율 및 출현 빈도) -->
+            <section class="card stats-panel full-width-mobile">
+                <div class="card-header">
+                    <h2><ion-icon name="stats-chart-outline"></ion-icon> 통계 대시보드</h2>
+                    <button id="btn-reset-stats" class="btn text-only danger-hover">통계 초기화</button>
+                </div>
+                <div class="card-body">
+                    <!-- Key Figures Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">총 투자 금액</span>
+                            <span class="stat-value" id="stat-total-spent">0원</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">총 수령 금액</span>
+                            <span class="stat-value success-text" id="stat-total-won">0원</span>
+                        </div>
+                        <div class="stat-card highlight">
+                            <span class="stat-label">수익률 (ROI)</span>
+                            <span class="stat-value" id="stat-roi">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Winning Tiers Counter -->
+                    <div class="tiers-breakdown">
+                        <h3>등수별 당첨 통계</h3>
+                        <div class="tiers-list">
+                            <div class="tier-item rank-1">
+                                <div class="tier-info">
+                                    <span class="rank-badge">1등</span>
+                                    <span class="rank-condition">6개 일치 (약 20억원)</span>
+                                </div>
+                                <span class="rank-count" id="count-rank-1">0회</span>
+                            </div>
+                            <div class="tier-item rank-2">
+                                <div class="tier-info">
+                                    <span class="rank-badge">2등</span>
+                                    <span class="rank-condition">5개 + 보너스 일치 (약 5천만원)</span>
+                                </div>
+                                <span class="rank-count" id="count-rank-2">0회</span>
+                            </div>
+                            <div class="tier-item rank-3">
+                                <div class="tier-info">
+                                    <span class="rank-badge">3등</span>
+                                    <span class="rank-condition">5개 일치 (약 150만원)</span>
+                                </div>
+                                <span class="rank-count" id="count-rank-3">0회</span>
+                            </div>
+                            <div class="tier-item rank-4">
+                                <div class="tier-info">
+                                    <span class="rank-badge">4등</span>
+                                    <span class="rank-condition">4개 일치 (50,000원)</span>
+                                </div>
+                                <span class="rank-count" id="count-rank-4">0회</span>
+                            </div>
+                            <div class="tier-item rank-5">
+                                <div class="tier-info">
+                                    <span class="rank-badge">5등</span>
+                                    <span class="rank-condition">3개 일치 (5,000원)</span>
+                                </div>
+                                <span class="rank-count" id="count-rank-5">0회</span>
+                            </div>
+                            <div class="tier-item rank-none">
+                                <div class="tier-info">
+                                    <span class="rank-badge alt">낙첨</span>
+                                    <span class="rank-condition">2개 이하 일치</span>
+                                </div>
+                                <span class="rank-count" id="count-rank-none">0회</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hot/Cold Numbers (Number frequency charts) -->
+                    <div class="frequency-section">
+                        <h3>가장 많이 나온 숫자 탑 10</h3>
+                        <div class="frequency-chart" id="frequency-chart">
+                            <!-- Dynamic bar elements populated by JS -->
+                            <div class="empty-chart-msg">추첨을 시작하면 번호별 출현 빈도가 집계됩니다.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 LOTTO ROYAL Simulator. All rights reserved. 본 프로그램은 로또 당첨 확률 시뮬레이션용이며, 실제 사행성 거래와 무관합니다.</p>
+        </footer>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="index.js"></script>
+</body>
+</html>
